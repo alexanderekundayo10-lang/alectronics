@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Alectronics</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar"><div class="container"><div class="logo"><i class="fas fa-microchip"></i> Alectronics</div></div></nav>
+    <section class="container">
+        <h1>Track Order</h1>
+        <p>Enter your Order ID to track its status, or view your recent orders if signed in.</p>
+        <form id="trackForm">
+            <input id="orderIdInput" placeholder="Order ID" />
+            <button class="btn btn-primary" type="submit">Track</button>
+        </form>
+        <div id="trackResult"></div>
+    </section>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2024 Alectronics</p></div></div></footer>
+    <script src="js/script.js"></script>
+    <script>
+    document.getElementById('trackForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const id = document.getElementById('orderIdInput').value.trim();
+        const orders = JSON.parse(localStorage.getItem('alectronicsOrders')) || [];
+        const found = orders.find(o => String(o.id) === String(id));
+        const out = document.getElementById('trackResult');
+        if (found) {
+            out.innerHTML = `<h3>Order ${found.id}</h3><p>Status: ${found.status}</p><p>Total: $${found.total.toFixed(2)}</p>`;
+        } else {
+            out.innerHTML = '<p class="empty-state">No order found with that ID.</p>';
+        }
+    });
+    // If navigated with ?order=ID show it
+    (function(){
+        const params = new URLSearchParams(location.search);
+        const order = params.get('order');
+        if (order) {
+            document.getElementById('orderIdInput').value = order;
+            document.getElementById('trackForm').dispatchEvent(new Event('submit'));
+        }
+    })();
+    </script>
+</body>
+</html>

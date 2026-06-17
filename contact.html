@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact Us - Alectronics</title><link rel="stylesheet" href="css/styles.css"></head><body>
+<nav class="navbar"><div class="container"><div class="logo"><i class="fas fa-microchip"></i> Alectronics</div></div></nav>
+<section class="container"><h1>Contact Us</h1><p>Reach us at support@alectronics.com or use the form below.</p>
+<form id="contactFormSimple"><input placeholder="Your email" required /><textarea placeholder="Message"></textarea><button class="btn btn-primary">Send</button></form></section>
+<footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2024 Alectronics</p></div></div></footer>
+<script src="js/script.js"></script>
+<script>
+document.getElementById('contactFormSimple')?.addEventListener('submit', function(e){e.preventDefault();showNotification('✓ Message sent. We will contact you soon.');this.reset();});
+</script>
+</body></html>

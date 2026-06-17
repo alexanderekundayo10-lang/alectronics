@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Alectronics</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-microchip"></i> Alectronics
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i></a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Account Page -->
+    <section class="account-page">
+        <div class="container">
+            <h1>My Account</h1>
+
+            <div id="authSection" class="auth-section">
+                <div class="auth-forms">
+                    <form id="loginForm" class="auth-form">
+                        <h3>Sign In</h3>
+                        <input type="email" id="loginEmail" placeholder="Email" required />
+                        <input type="password" id="loginPassword" placeholder="Password" required />
+                        <button class="btn btn-primary" type="submit">Sign In</button>
+                    </form>
+
+                    <form id="registerForm" class="auth-form">
+                        <h3>Create Account</h3>
+                        <input type="text" id="regFirstName" placeholder="First Name" required />
+                        <input type="text" id="regLastName" placeholder="Last Name" required />
+                        <input type="email" id="regEmail" placeholder="Email" required />
+                        <input type="password" id="regPassword" placeholder="Password" required />
+                        <button class="btn btn-secondary" type="submit">Register</button>
+                    </form>
+                </div>
+                <div id="authNotice" style="margin-top:1rem;color:var(--dark-gray);font-size:0.95rem;">If you already have an account, sign in. Otherwise register to save addresses, cards and orders.</div>
+            </div>
+
+            <div class="account-container">
+                <!-- Sidebar Menu -->
+                <div class="account-sidebar">
+                    <div class="account-menu">
+                        <button class="menu-item active" data-tab="profile">
+                            <i class="fas fa-user"></i> Profile
+                        </button>
+                        <button class="menu-item" data-tab="orders">
+                            <i class="fas fa-box"></i> Orders
+                        </button>
+                        <button class="menu-item" data-tab="addresses">
+                            <i class="fas fa-map-marker-alt"></i> Addresses
+                        </button>
+                        <button class="menu-item" data-tab="payments">
+                            <i class="fas fa-credit-card"></i> Payment Methods
+                        </button>
+                        <button class="menu-item" data-tab="notifications">
+                            <i class="fas fa-bell"></i> Notifications
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="account-content">
+                    <!-- Profile Tab -->
+                    <div class="tab-content active" id="profile-tab">
+                        <h2>Profile Information</h2>
+                        <form class="account-form" id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" id="firstName" placeholder="Enter first name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" id="lastName" placeholder="Enter last name" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email" placeholder="Enter email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="phone" placeholder="Enter phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea id="bio" placeholder="Tell us about yourself" rows="4"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div class="tab-content" id="orders-tab">
+                        <h2>Order History</h2>
+                        <div id="ordersList" class="orders-list">
+                            <p class="empty-state">No orders yet. <a href="shop.html">Start shopping</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Tab -->
+                    <div class="tab-content" id="addresses-tab">
+                        <h2>Saved Addresses</h2>
+                        <button class="btn btn-secondary" id="addAddressBtn">+ Add New Address</button>
+                        <div id="addressesList" class="addresses-list">
+                            <p class="empty-state">No addresses saved yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Payments Tab -->
+                    <div class="tab-content" id="payments-tab">
+                        <h2>Payment Methods</h2>
+                        <button class="btn btn-secondary" id="addPaymentBtn">+ Add Payment Method</button>
+                        <div id="paymentsList" class="payments-list">
+                            <p class="empty-state">No payment methods saved yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Tab -->
+                    <div class="tab-content" id="notifications-tab">
+                        <h2>Notification Preferences</h2>
+                        <div class="notification-settings">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="emailNotifs" checked>
+                                <span>Email Notifications</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="smsNotifs">
+                                <span>SMS Notifications</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="orderUpdates" checked>
+                                <span>Order Updates</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="promotions" checked>
+                                <span>Promotions & Offers</span>
+                            </label>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="saveNotifications()">Save Preferences</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Alectronics</h3>
+                    <p>Your trusted source for quality electronics and spare parts</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Alectronics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/account.js"></script>
+</body>
+</html>
